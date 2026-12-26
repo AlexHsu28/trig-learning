@@ -59,54 +59,54 @@ document.getElementById("menuToggle").addEventListener("click", () => {
   document.getElementById("sidebar").classList.toggle("open");
 });
 
-// ===== Home Flip Cards (8 Cards covering 1-1 ~ 2-1) =====
+// ===== Home Flip Cards (8 Cards covering 1-1 ~ 2-1, clean 3-line layout) =====
 const MNEMONICS = [
   {
     tag: "1-1 角度與扇形", bg: "#e0f2fe", color: "#0284c7",
     title: "換算・扇形・同界角", desc: "度↔徑度、扇形面積與同界角怎麼記？",
-    slogan: "逆正順負看轉向，$\\pi=180^\\circ$、想消放分母；弧長 $r\\theta$、面積 $\\frac{1}{2}rS$，同界加減 $360^\\circ$！",
+    slogan: "逆正順負看轉向，$\\pi=180^\\circ$、想消放分母<br>弧長 $r\\theta$、面積 $\\frac{1}{2}rS$<br>同界角加減 $360^\\circ$ 整數倍！",
     note: "扇形想成「彎曲的三角形」：底 S × 高 r ÷ 2"
   },
   {
     tag: "1-2 銳角定義", bg: "var(--sin-bg)", color: "var(--sin)",
     title: "三角函數聯想法", desc: "$\\sin, \\cos, \\tan$ 邊長怎麼分？",
-    slogan: "正妹對面斜眼看（$\\sin=\\frac{\\text{對}}{\\text{斜}}$）；餘音摳門鄰居斜邊傳（$\\cos=\\frac{\\text{鄰}}{\\text{斜}}$）；切糕對面送鄰居（$\\tan=\\frac{\\text{對}}{\\text{鄰}}$）！",
+    slogan: "正妹對面斜眼看（$\\sin=\\frac{\\text{對}}{\\text{斜}}$）<br>餘音摳門鄰居斜邊傳（$\\cos=\\frac{\\text{鄰}}{\\text{斜}}$）<br>切糕對面送鄰居（$\\tan=\\frac{\\text{對}}{\\text{鄰}}$）",
     note: "cos 諧音「摳門」｜亦可搭配草寫 s, c, t 與才字筆順"
   },
   {
     tag: "1-3 正負號", bg: "var(--tan-bg)", color: "var(--tan)",
     title: "才字記憶法", desc: "四象限三角函數正負怎麼記？",
-    slogan: "寫「才」字三筆：橫（$\\sin$ 上方為正）、豎（$\\cos$ 右方為正）、撇（$\\tan$ 一三同號為正）！",
+    slogan: "① 橫：$\\sin$ 上方為正（I、II）<br>② 豎：$\\cos$ 右方為正（I、IV）<br>③ 撇：$\\tan$ 同號為正（I、III）",
     note: "一全正、二正弦、三正切、四餘弦"
   },
   {
     tag: "1-3 象限角", bg: "var(--cos-bg)", color: "var(--cos)",
     title: "象限角諧音口訣", desc: "$0^\\circ \\to 90^\\circ \\to 180^\\circ \\to 270^\\circ$ 數值？",
-    slogan: "$\\sin$：擰一擰衣服（諧音 $0, 1, 0, -1$）｜ $\\cos$：依林附依林（諧音 $1, 0, -1, 0$）！",
-    note: "「擰」諧音 0，「衣服」諧音負 1；象限內看正負、軸上看函數值"
+    slogan: "$\\sin$：擰一擰衣服（$0, 1, 0, -1$）<br>$\\cos$：依林附依林（$1, 0, -1, 0$）<br>象限內看正負；座標軸上看函數值",
+    note: "「擰」諧音 0，「衣服」諧音負 1"
   },
   {
     tag: "1-3 化銳角", bg: "#fff1f2", color: "var(--accent)",
     title: "奇變偶不變，正負看象限", desc: "$90^\\circ \\times n \\pm \\theta$ 怎麼快速轉換？",
-    slogan: "$n$ 奇數 $\\sin \\leftrightarrow \\cos$，$n$ 偶數不變！角度去尾 $0$：$90, 270 \\to 9, 27$(奇)，$180, 360 \\to 18, 36$(偶)。",
+    slogan: "$n$ 奇數 $\\sin \\leftrightarrow \\cos$；$n$ 偶數不變<br>去尾 $0$：$90, 270 \\to 9, 27$（奇）<br>去尾 $0$：$180, 360 \\to 18, 36$（偶）",
     note: "正負號一律看「原角」所在象限"
   },
   {
     tag: "1-4 圖形變換", bg: "#eef2ff", color: "#4f46e5",
     title: "波形與變換八字訣", desc: "週期、五點與 $A\\sin(kx-h)+D$ 怎麼判讀？",
-    slogan: "$\\sin$ 零起、$\\cos$ 一起（週期 $2\\pi$，$\\tan$ 週期 $\\pi$）；外管上下（$A, D$）、內管左右（除 $|k|$、減右加左）！",
+    slogan: "$\\sin$ 零起、$\\cos$ 一起（週期 $2\\pi$，$\\tan$ 為 $\\pi$）<br>外管上下：$A$ 振幅、$D$ 上下移<br>內管左右：週期除 $|k|$、減右加左",
     note: "五點直接沿用 1-3 諧音：擰一擰衣服回 0／依林附依林回 1"
   },
   {
     tag: "2-1 幾何四心", bg: "var(--amber-bg)", color: "var(--amber)",
     title: "三角形四心口訣", desc: "$I, G, O, H$ 怎麼不搞混？",
-    slogan: "三分內、三中重、三中垂外、三高垂！",
-    note: "分＝角平分線｜中＝中線｜中垂＝邊中垂線｜高＝高線"
+    slogan: "三分內（角平分線）、三中重（中線）<br>三中垂外（中垂線）、三高垂（高線）",
+    note: "外心 O 即正弦定理外接圓圓心"
   },
   {
     tag: "2-1 內外接切", bg: "var(--cos-bg)", color: "var(--cos)",
     title: "內外接與內外切", desc: "外接圓還是內接三角形？",
-    slogan: "同一圖形關係，換主角就換名稱：圓外接 $\\leftrightarrow$ 形內接；圓內切 $\\leftrightarrow$ 形外切！",
+    slogan: "同一圖形關係，換主角就換名稱<br>圓外接 $\\leftrightarrow$ 形內接<br>圓內切 $\\leftrightarrow$ 形外切",
     note: "正弦定理的 $R$ 就是「圓外接」半徑"
   }
 ];

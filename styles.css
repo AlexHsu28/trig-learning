@@ -339,7 +339,7 @@ body {
 }
 .flip-card {
   perspective: 1000px;
-  height: 186px;
+  height: 198px;
   cursor: pointer;
 }
 .flip-inner {
@@ -388,7 +388,7 @@ body {
 .flip-front h4 { margin: 6px 0 4px; font-size: 16px; color: var(--text); }
 .flip-front p { margin: 0; font-size: 13px; color: var(--muted); }
 .flip-hint { font-size: 11px; color: #94a3b8; }
-.flip-back .big-slogan { font-size: 15px; font-weight: 800; line-height: 1.45; color: #fde68a; }
+.flip-back .big-slogan { font-size: 14px; font-weight: 800; line-height: 1.72; color: #fde68a; }
 .flip-back small { color: #cbd5e1; font-size: 12px; }
 
 /* Controls */
