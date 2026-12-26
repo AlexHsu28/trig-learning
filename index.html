@@ -162,7 +162,27 @@
 
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div class="card">
-              <h3>🧠 角度 ↔ 弧度「理解法」即時拆解</h3>
+              <h3>🧠 角度 ↔ 徑度（弧度）公式與「理解法」即時拆解</h3>
+              <div class="grid-2" style="gap:10px; margin-bottom:12px;">
+                <div class="kpi bg-sin" style="text-align:left; padding:10px 12px;">
+                  <div class="label c-sin">角度 $\to$ 徑度（弧度）</div>
+                  <div style="font-size:13.5px; font-weight:700; margin-top:4px;">
+                    $\theta\text{ (rad)} = \theta^\circ \times \dfrac{\pi}{180^\circ}$
+                  </div>
+                  <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
+                    $1^\circ = \frac{\pi}{180}\text{ rad} \approx 0.01745\text{ rad}$
+                  </div>
+                </div>
+                <div class="kpi bg-cos" style="text-align:left; padding:10px 12px;">
+                  <div class="label c-cos">徑度（弧度）$\to$ 角度</div>
+                  <div style="font-size:13.5px; font-weight:700; margin-top:4px;">
+                    $\theta^\circ = \theta\text{ (rad)} \times \dfrac{180^\circ}{\pi}$
+                  </div>
+                  <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
+                    $1\text{ rad} = \frac{180^\circ}{\pi} \approx 57.3^\circ$
+                  </div>
+                </div>
+              </div>
               <div class="control-row">
                 <label>輸入角度</label>
                 <input type="number" id="degInput" value="135" step="15" />
