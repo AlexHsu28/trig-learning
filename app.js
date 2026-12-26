@@ -59,13 +59,19 @@ document.getElementById("menuToggle").addEventListener("click", () => {
   document.getElementById("sidebar").classList.toggle("open");
 });
 
-// ===== Home Flip Cards =====
+// ===== Home Flip Cards (8 Cards covering 1-1 ~ 2-1) =====
 const MNEMONICS = [
+  {
+    tag: "1-1 角度與扇形", bg: "#e0f2fe", color: "#0284c7",
+    title: "換算・扇形・同界角", desc: "度↔徑度、扇形面積與同界角怎麼記？",
+    slogan: "逆正順負看轉向，$\\pi=180^\\circ$、想消放分母；弧長 $r\\theta$、面積 $\\frac{1}{2}rS$，同界加減 $360^\\circ$！",
+    note: "扇形想成「彎曲的三角形」：底 S × 高 r ÷ 2"
+  },
   {
     tag: "1-2 銳角定義", bg: "var(--sin-bg)", color: "var(--sin)",
     title: "三角函數聯想法", desc: "$\\sin, \\cos, \\tan$ 邊長怎麼分？",
     slogan: "正妹對面斜眼看（$\\sin=\\frac{\\text{對}}{\\text{斜}}$）；餘音摳門鄰居斜邊傳（$\\cos=\\frac{\\text{鄰}}{\\text{斜}}$）；切糕對面送鄰居（$\\tan=\\frac{\\text{對}}{\\text{鄰}}$）！",
-    note: "cos 諧音「摳門」｜亦可搭配傳統草寫 s, c, t 筆順法"
+    note: "cos 諧音「摳門」｜亦可搭配草寫 s, c, t 與才字筆順"
   },
   {
     tag: "1-3 正負號", bg: "var(--tan-bg)", color: "var(--tan)",
@@ -86,6 +92,12 @@ const MNEMONICS = [
     note: "正負號一律看「原角」所在象限"
   },
   {
+    tag: "1-4 圖形變換", bg: "#eef2ff", color: "#4f46e5",
+    title: "波形與變換八字訣", desc: "週期、五點與 $A\\sin(kx-h)+D$ 怎麼判讀？",
+    slogan: "$\\sin$ 零起、$\\cos$ 一起（週期 $2\\pi$，$\\tan$ 週期 $\\pi$）；外管上下（$A, D$）、內管左右（除 $|k|$、減右加左）！",
+    note: "五點直接沿用 1-3 諧音：擰一擰衣服回 0／依林附依林回 1"
+  },
+  {
     tag: "2-1 幾何四心", bg: "var(--amber-bg)", color: "var(--amber)",
     title: "三角形四心口訣", desc: "$I, G, O, H$ 怎麼不搞混？",
     slogan: "三分內、三中重、三中垂外、三高垂！",
@@ -101,10 +113,12 @@ const MNEMONICS = [
 
 const flipGrid = document.getElementById("flipGrid");
 const FLIP_THEMES = [
+  { tint: "#f0f9ff", hover: "#e0f2fe", bd: "#bae6fd", accent: "#0284c7" },
   { tint: "#f4f8ff", hover: "#e6f0ff", bd: "#cfe0ff", accent: "#2563eb" },
   { tint: "#f8f5ff", hover: "#eee6ff", bd: "#ddd0ff", accent: "#7c3aed" },
   { tint: "#f2fcf7", hover: "#e0f7ec", bd: "#bfead5", accent: "#059669" },
   { tint: "#fff5f7", hover: "#ffe4ea", bd: "#fecdd7", accent: "#e11d48" },
+  { tint: "#eef2ff", hover: "#e0e7ff", bd: "#c7d2fe", accent: "#4f46e5" },
   { tint: "#fffbf0", hover: "#fef2cc", bd: "#fde39a", accent: "#d97706" },
   { tint: "#f0fdfa", hover: "#dcf7f2", bd: "#b5ebe2", accent: "#0d9488" }
 ];
