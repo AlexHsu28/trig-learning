@@ -163,25 +163,28 @@
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div class="card">
               <h3>🧠 角度 ↔ 徑度（弧度）公式與「理解法」即時拆解</h3>
-              <div class="grid-2" style="gap:10px; margin-bottom:12px;">
+              <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:10px;">
                 <div class="kpi bg-sin" style="text-align:left; padding:10px 12px;">
-                  <div class="label c-sin">角度 $\to$ 徑度（弧度）</div>
+                  <div class="label c-sin">角度 $\to$ 徑度（消掉 $^\circ$，放分母）</div>
                   <div style="font-size:13.5px; font-weight:700; margin-top:4px;">
-                    $\theta\text{ (rad)} = \theta^\circ \times \dfrac{\pi}{180^\circ}$
+                    $\theta\text{ rad} = \theta\textcolor{#e11d48}{^\circ} \times \dfrac{\pi\text{ rad}}{180\textcolor{#e11d48}{^\circ}}$
                   </div>
                   <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
                     $1^\circ = \frac{\pi}{180}\text{ rad} \approx 0.01745\text{ rad}$
                   </div>
                 </div>
                 <div class="kpi bg-cos" style="text-align:left; padding:10px 12px;">
-                  <div class="label c-cos">徑度（弧度）$\to$ 角度</div>
+                  <div class="label c-cos">徑度 $\to$ 角度（消掉 rad，放分母）</div>
                   <div style="font-size:13.5px; font-weight:700; margin-top:4px;">
-                    $\theta^\circ = \theta\text{ (rad)} \times \dfrac{180^\circ}{\pi}$
+                    $\theta^\circ = \theta\;\textcolor{#e11d48}{\text{rad}} \times \dfrac{180^\circ}{\pi\;\textcolor{#e11d48}{\text{rad}}}$
                   </div>
                   <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
                     $1\text{ rad} = \frac{180^\circ}{\pi} \approx 57.3^\circ$
                   </div>
                 </div>
+              </div>
+              <div class="slogan-box" style="margin:0 0 12px; padding:8px 12px; font-size:12.5px;">
+                <strong>💡 單位約分記憶法（絕不搞錯分母）：</strong>把<b>想消掉的單位放分母</b>（紅字分子分母同單位約分），約完後等式左右兩邊單位完全相同！
               </div>
               <div class="control-row">
                 <label>輸入角度</label>
