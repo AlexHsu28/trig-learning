@@ -100,9 +100,22 @@ const MNEMONICS = [
 ];
 
 const flipGrid = document.getElementById("flipGrid");
-MNEMONICS.forEach((m) => {
+const FLIP_THEMES = [
+  { tint: "#f4f8ff", hover: "#e6f0ff", bd: "#cfe0ff", accent: "#2563eb" },
+  { tint: "#f8f5ff", hover: "#eee6ff", bd: "#ddd0ff", accent: "#7c3aed" },
+  { tint: "#f2fcf7", hover: "#e0f7ec", bd: "#bfead5", accent: "#059669" },
+  { tint: "#fff5f7", hover: "#ffe4ea", bd: "#fecdd7", accent: "#e11d48" },
+  { tint: "#fffbf0", hover: "#fef2cc", bd: "#fde39a", accent: "#d97706" },
+  { tint: "#f0fdfa", hover: "#dcf7f2", bd: "#b5ebe2", accent: "#0d9488" }
+];
+MNEMONICS.forEach((m, i) => {
+  const th = FLIP_THEMES[i % FLIP_THEMES.length];
   const el = document.createElement("div");
   el.className = "flip-card";
+  el.style.setProperty("--card-tint", th.tint);
+  el.style.setProperty("--card-hover", th.hover);
+  el.style.setProperty("--card-bd", th.bd);
+  el.style.setProperty("--card-accent", th.accent);
   el.innerHTML = `
     <div class="flip-inner">
       <div class="flip-face flip-front">
@@ -1267,6 +1280,120 @@ function renderSurvQuiz() {
 function answerSurvQuiz(idx, oi) { survQuizAns[idx] = oi; renderSurvQuiz(); }
 function resetSurvQuiz() { Object.keys(survQuizAns).forEach(k => delete survQuizAns[k]); renderSurvQuiz(); }
 
+// ===== Unit Inline Practices (1-1 ~ 2-1) =====
+const UNIT_QUIZZES = {
+  s11: [
+    { q:"1. 用理解法（$\\pi = 180^\\circ$），$\\dfrac{5\\pi}{6}$ 換算成角度是多少？",
+      opts:["$120^\\circ$","$135^\\circ$","$150^\\circ$","$210^\\circ$"], ans:2,
+      exp:"直接把 $\\pi$ 換成 $180^\\circ$：$\\frac{5 \\times 180^\\circ}{6} = 5 \\times 30^\\circ = 150^\\circ$！" },
+    { q:"2. 將 $225^\\circ$ 換算成弧度制（看是 $180^\\circ$ 的幾倍 $\\pi$）為？",
+      opts:["$\\frac{3\\pi}{4}$","$\\frac{5\\pi}{4}$","$\\frac{7\\pi}{6}$","$\\frac{4\\pi}{3}$"], ans:1,
+      exp:"$\\frac{225}{180}\\pi = \\frac{5\\pi}{4}$！" },
+    { q:"3. 扇形半徑 $r = 4$、圓心角 $\\theta = \\frac{\\pi}{2}$，其弧長 $S$ 與面積 $A$ 分別為？",
+      opts:["$S = 2\\pi,\\;A = 4\\pi$","$S = 4\\pi,\\;A = 8\\pi$","$S = 2\\pi,\\;A = 8\\pi$","$S = \\pi,\\;A = 2\\pi$"], ans:0,
+      exp:"弧長 $S = r\\theta = 4 \\times \\frac{\\pi}{2} = 2\\pi$；面積 $A = \\frac{1}{2}rS = \\frac{1}{2} \\times 4 \\times 2\\pi = 4\\pi$。" },
+    { q:"4. $-400^\\circ$ 的「最小正同界角」與「最大負同界角」分別為？",
+      opts:["$40^\\circ$ 與 $-320^\\circ$","$320^\\circ$ 與 $-40^\\circ$","$200^\\circ$ 與 $-160^\\circ$","$140^\\circ$ 與 $-220^\\circ$"], ans:1,
+      exp:"$-400^\\circ + 360^\\circ = -40^\\circ$（最大負同界角）；再加 $360^\\circ$ 得 $320^\\circ$（最小正同界角）！" }
+  ],
+  s12: [
+    { q:"1. 直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$、斜邊 $c = 13$、對邊 $a = 5$、鄰邊 $b = 12$，則 $\\cos A$ 為何？",
+      opts:["$\\frac{5}{13}$","$\\frac{12}{13}$","$\\frac{5}{12}$","$\\frac{12}{5}$"], ans:1,
+      exp:"餘音摳門鄰居斜邊傳（草寫 $c$：斜邊 $\\to$ 鄰邊）$\\implies \\cos A = \\frac{b}{c} = \\frac{12}{13}$。" },
+    { q:"2. 利用特別角三角形，求 $\\sin 60^\\circ \\cdot \\cos 30^\\circ + \\tan 45^\\circ$ 的值：",
+      opts:["$\\frac{3}{4}$","$\\frac{5}{4}$","$\\frac{7}{4}$","$2$"], ans:2,
+      exp:"$\\frac{\\sqrt{3}}{2} \\cdot \\frac{\\sqrt{3}}{2} + 1 = \\frac{3}{4} + 1 = \\frac{7}{4}$。" },
+    { q:"3. 若銳角 $\\theta$ 滿足 $\\sin\\theta = \\frac{3}{5}$，利用單位圓畢氏平方關係，求 $\\cos\\theta$ 與 $\\tan\\theta$：",
+      opts:["$\\cos\\theta = \\frac{4}{5},\\;\\tan\\theta = \\frac{3}{4}$","$\\cos\\theta = \\frac{4}{5},\\;\\tan\\theta = \\frac{4}{3}$","$\\cos\\theta = \\frac{2}{5},\\;\\tan\\theta = \\frac{3}{2}$","$\\cos\\theta = \\frac{3}{4},\\;\\tan\\theta = \\frac{4}{5}$"], ans:0,
+      exp:"$\\cos\\theta = \\sqrt{1 - (\\frac{3}{5})^2} = \\frac{4}{5}$，商數關係 $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{3}{4}$。" },
+    { q:"4. 利用餘角關係，求 $\\sin^2 25^\\circ + \\sin^2 65^\\circ$ 的值：",
+      opts:["$0$","$\\frac{1}{2}$","$1$","$2$"], ans:2,
+      exp:"$\\sin 65^\\circ = \\cos(90^\\circ - 65^\\circ) = \\cos 25^\\circ$，故原式 $= \\sin^2 25^\\circ + \\cos^2 25^\\circ = 1$！" }
+  ],
+  s13: [
+    { q:"1. 標準位置角 $\\theta$ 終邊過點 $P(-3, 4)$，則 $\\sin\\theta$ 與 $\\cos\\theta$ 分別為？",
+      opts:["$\\frac{4}{5},\\;-\\frac{3}{5}$","$-\\frac{3}{5},\\;\\frac{4}{5}$","$\\frac{3}{5},\\;-\\frac{4}{5}$","$-\\frac{4}{5},\\;\\frac{3}{5}$"], ans:0,
+      exp:"$r = \\sqrt{(-3)^2 + 4^2} = 5$，$\\sin\\theta = \\frac{y}{r} = \\frac{4}{5}$、$\\cos\\theta = \\frac{x}{r} = -\\frac{3}{5}$。" },
+    { q:"2. 若 $\\sin\\theta < 0$ 且 $\\tan\\theta > 0$，利用「才」字記憶法判斷 $\\theta$ 在第幾象限？",
+      opts:["第一象限","第二象限","第三象限","第四象限"], ans:2,
+      exp:"才字記憶法：$\\tan > 0$ 在一、三象限；$\\sin < 0$ 在下方（三、四象限）$\\implies$ 第三象限！" },
+    { q:"3. 利用諧音口訣「擰一擰衣服／依林附依林」，求 $\\sin 90^\\circ + \\cos 180^\\circ + \\sin 270^\\circ$：",
+      opts:["$1$","$0$","$-1$","$-2$"], ans:2,
+      exp:"$\\sin 90^\\circ = 1$、$\\cos 180^\\circ = -1$、$\\sin 270^\\circ = -1$，相加 $= 1 - 1 - 1 = -1$。" },
+    { q:"4. 利用「奇變偶不變，正負看象限」，求 $\\cos 150^\\circ$ 的值：",
+      opts:["$\\frac{\\sqrt{3}}{2}$","$-\\frac{\\sqrt{3}}{2}$","$\\frac{1}{2}$","$-\\frac{1}{2}$"], ans:1,
+      exp:"$\\cos(180^\\circ - 30^\\circ)$：$180$ 去尾 $0$ 為偶數不變，第二象限 $\\cos$ 為負 $\\implies -\\cos 30^\\circ = -\\frac{\\sqrt{3}}{2}$。" },
+    { q:"5. 化簡 $\\sin(270^\\circ + \\theta)$（$\\theta$ 為銳角）等於？",
+      opts:["$\\cos\\theta$","$-\\cos\\theta$","$\\sin\\theta$","$-\\sin\\theta$"], ans:1,
+      exp:"$270$ 去尾 $0$ 為 $27$（奇數 $\\sin \\to \\cos$），原角在第四象限 $\\sin$ 為負 $\\implies -\\cos\\theta$。" }
+  ],
+  s14: [
+    { q:"1. 函數 $y = 2\\cos(3x) - 1$ 的週期與振幅分別為？",
+      opts:["週期 $\\frac{2\\pi}{3}$，振幅 $2$","週期 $6\\pi$，振幅 $2$","週期 $\\frac{2\\pi}{3}$，振幅 $1$","週期 $2\\pi$，振幅 $3$"], ans:0,
+      exp:"內乘 $3$ 週期除以 $3 \\to \\frac{2\\pi}{3}$；外乘 $2$ 振幅為 $|2| = 2$。" },
+    { q:"2. 承上題，$y = 2\\cos(3x) - 1$ 的最大值與最小值分別為？",
+      opts:["最大 $2$，最小 $-2$","最大 $1$，最小 $-3$","最大 $3$，最小 $-1$","最大 $2$，最小 $-1$"], ans:1,
+      exp:"值域 $[D-|A|,\\;D+|A|] = [-1-2,\\;-1+2] = [-3, 1]$，故最大 $1$、最小 $-3$。" },
+    { q:"3. 將 $y = \\sin x$ 的圖形如何平移，會與 $y = \\cos x$ 完全重合？",
+      opts:["向左平移 $\\frac{\\pi}{2}$","向右平移 $\\frac{\\pi}{2}$","向上平移 $1$","向左平移 $\\pi$"], ans:0,
+      exp:"口訣：$\\cos x = \\sin(x + \\frac{\\pi}{2})$，即把 $\\sin x$ 向左平移 $\\frac{\\pi}{2}$！" },
+    { q:"4. 函數 $y = \\tan(2x)$ 的週期為何？",
+      opts:["$2\\pi$","$\\pi$","$\\frac{\\pi}{2}$","$\\frac{\\pi}{4}$"], ans:2,
+      exp:"$\\tan x$ 原週期為 $\\pi$，內乘 $2$ 週期除以 $2 \\implies \\frac{\\pi}{2}$！" }
+  ],
+  s21: [
+    { q:"1. $\\triangle ABC$ 中，$b = 5,\\;c = 8,\\;\\angle A = 60^\\circ$，則對邊 $a$ 為何？",
+      opts:["$7$","$\\sqrt{39}$","$\\sqrt{129}$","$9$"], ans:0,
+      exp:"SAS 套用餘弦定理：$a^2 = 5^2 + 8^2 - 2(5)(8)\\cos 60^\\circ = 25 + 64 - 40 = 49 \\implies a = 7$！" },
+    { q:"2. $\\triangle ABC$ 中，$a = 6,\\;\\angle A = 30^\\circ$，則此三角形的外接圓半徑 $R$ 為何？",
+      opts:["$3$","$6$","$6\\sqrt{3}$","$12$"], ans:1,
+      exp:"正弦定理 $\\frac{a}{\\sin A} = 2R \\implies \\frac{6}{1/2} = 12 = 2R \\implies R = 6$。" },
+    { q:"3. 已知 $\\triangle ABC$ 三邊長為 $5, 6, 7$，利用海龍公式求面積 $\\Delta$：",
+      opts:["$6\\sqrt{3}$","$6\\sqrt{6}$","$12\\sqrt{3}$","$15$"], ans:1,
+      exp:"半周長 $s = \\frac{5+6+7}{2} = 9$，$\\Delta = \\sqrt{9(4)(3)(2)} = \\sqrt{216} = 6\\sqrt{6}$！" },
+    { q:"4. SSA 情形中，已知 $\\angle A = 30^\\circ,\\;b = 10$（高 $h = 10\\sin 30^\\circ = 5$），當對邊 $a = 7$ 時有幾個三角形解？",
+      opts:["$0$ 解（無解）","$1$ 解（唯一解）","$2$ 解（銳角與鈍角各一）","無限多解"], ans:2,
+      exp:"$\\angle A < 90^\\circ$ 且 $h < a < b$（$5 < 7 < 10$）$\\implies$ 有 **2 解**！" },
+    { q:"5. 下列哪一個「心」到三角形的三個頂點等距，同時也是正弦定理外接圓的圓心？",
+      opts:["內心 $I$（三分內）","重心 $G$（三中重）","外心 $O$（三中垂外）","垂心 $H$（三高垂）"], ans:2,
+      exp:"口訣「三中垂外」：外心 $O$ 到三頂點距離相等（$= R$）！" }
+  ]
+};
+const unitQuizAns = { s11:{}, s12:{}, s13:{}, s14:{}, s21:{} };
+
+function renderUnitQuiz(key) {
+  const list = UNIT_QUIZZES[key];
+  const box = document.getElementById("uqBox-" + key);
+  if (!box || !list) return;
+  box.innerHTML = "";
+  let correct = 0;
+  list.forEach((item, idx) => {
+    const chosen = unitQuizAns[key][idx];
+    if (chosen === item.ans) correct++;
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    const optsHtml = item.opts.map((o, oi) => {
+      let cls = "opt-btn";
+      if (chosen !== undefined) {
+        if (oi === item.ans) cls += " correct";
+        else if (oi === chosen) cls += " wrong";
+      }
+      return `<button class="${cls}" ${chosen!==undefined?"disabled":""} onclick="answerUnitQuiz('${key}',${idx},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`;
+    }).join("");
+    card.innerHTML = `
+      <div class="quiz-q">${item.q}</div>
+      <div class="quiz-opts">${optsHtml}</div>
+      <div class="quiz-exp ${chosen!==undefined?"show":""}">💡 <b>口訣解析：</b>${item.exp}</div>
+    `;
+    box.appendChild(card);
+  });
+  const scEl = document.getElementById("uqScore-" + key);
+  if (scEl) scEl.textContent = `答對：${correct} / ${list.length}`;
+  texRender(box);
+}
+function answerUnitQuiz(key, idx, oi) { unitQuizAns[key][idx] = oi; renderUnitQuiz(key); }
+function resetUnitQuiz(key) { unitQuizAns[key] = {}; renderUnitQuiz(key); }
+
 // ===== 16-Question Quiz (All TeX!) =====
 const QUIZ = [
   { ch:"ch1", q:"1. $120^\\circ$ 換算成弧度制（徑度制）是多少？", opts:["$\\frac{\\pi}{3}$","$\\frac{2\\pi}{3}$","$\\frac{3\\pi}{4}$","$\\frac{5\\pi}{6}$"], ans:1,
@@ -1428,6 +1555,7 @@ function initAll() {
   setCompass(30);
   selectSurveyType(0);
   renderSurvQuiz();
+  ["s11","s12","s13","s14","s21"].forEach(renderUnitQuiz);
   renderQuiz();
   texRender(document.body);
 

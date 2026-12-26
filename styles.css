@@ -362,7 +362,17 @@ body {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
-.flip-front { background: #fff; }
+.flip-front {
+  background: var(--card-tint, #f8fafc);
+  border-color: var(--card-bd, var(--border));
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.flip-card:not(.flipped):hover .flip-front {
+  background: var(--card-hover, #eff6ff);
+  border-color: var(--card-accent, var(--sin));
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
 .flip-back {
   background: linear-gradient(135deg, #0f172a, #1e293b);
   color: #fff;
