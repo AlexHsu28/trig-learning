@@ -1248,20 +1248,17 @@ function selectSurveyType(idx) {
 const SURV_QUIZ = [
   { q:"1.【① 單一直角】有一長 $8\\text{ m}$ 的梯子斜靠牆上，與地面成 $30^\\circ$，梯腳離牆腳幾公尺？",
     opts:["$4\\text{ m}$","$4\\sqrt{2}\\text{ m}$","$4\\sqrt{3}\\text{ m}$","$8\\sqrt{3}\\text{ m}$"], ans:2,
-    exp:"鄰邊 $=$ 斜邊 $\\times \\cos 30^\\circ = 8 \\times \\frac{\\sqrt{3}}{2} = 4\\sqrt{3}\\text{ m}$。" },
+    exp:"秒殺求邊：鄰邊 $=$ 斜邊 $\\times \\cos 30^\\circ = 8 \\times \\frac{\\sqrt{3}}{2} = 4\\sqrt{3}\\text{ m}$。" },
   { q:"2.【② 水平前進雙仰角】小明在平地 $A$ 測旗桿頂仰角 $30^\\circ$，朝旗桿前進 $30\\text{ m}$ 到 $B$ 測得仰角 $60^\\circ$，此時離旗桿底幾公尺？",
     opts:["$10\\text{ m}$","$15\\text{ m}$","$20\\text{ m}$","$25\\text{ m}$"], ans:1,
     exp:"設 $\\overline{BC}=x$，小直角得 $h=\\sqrt{3}x$；代入大直角 $\\frac{1}{\\sqrt{3}}=\\frac{\\sqrt{3}x}{30+x} \\implies 3x=30+x \\implies x=15\\text{ m}$。" },
   { q:"3.【③ 共用底邊雙角】$A$ 距樓底 $100\\text{ m}$，測樓頂仰角 $45^\\circ$、樓頂旗桿頂仰角 $60^\\circ$，旗桿長為何？",
     opts:["$100\\text{ m}$","$100\\sqrt{3}\\text{ m}$","$100(\\sqrt{3}-1)\\text{ m}$","$50(\\sqrt{3}-1)\\text{ m}$"], ans:2,
     exp:"共用底邊 $d=100$，旗桿長 $= 100(\\tan 60^\\circ - \\tan 45^\\circ) = 100(\\sqrt{3}-1)\\text{ m}$。" },
-  { q:"4.【④ 平面正弦 ASA】海邊兩瞭望台 $A, B$ 相距 $100\\text{ m}$，測海上船 $C$ 得 $\\angle BAC=60^\\circ, \\angle ABC=75^\\circ$，則 $\\overline{BC}$ 為何？",
-    opts:["$50\\sqrt{2}\\text{ m}$","$50\\sqrt{3}\\text{ m}$","$50\\sqrt{6}\\text{ m}$","$100\\sqrt{2}\\text{ m}$"], ans:2,
-    exp:"先求 $\\angle C = 180^\\circ - 60^\\circ - 75^\\circ = 45^\\circ$，正弦定理 $\\overline{BC} = \\frac{100}{\\sin 45^\\circ}\\sin 60^\\circ = 50\\sqrt{6}\\text{ m}$。" },
-  { q:"5.【⑤ 隔山隔湖餘弦 SAS】$A, B$ 兩地隔山，在 $C$ 點測得 $\\overline{CA}=4\\text{ km}, \\overline{CB}=5\\text{ km}, \\angle ACB=60^\\circ$，則 $\\overline{AB}$ 為何？",
+  { q:"4.【⑤ 隔山隔湖餘弦 SAS】$A, B$ 兩地隔山，在 $C$ 點測得 $\\overline{CA}=4\\text{ km}, \\overline{CB}=5\\text{ km}, \\angle ACB=60^\\circ$，則 $\\overline{AB}$ 為何？",
     opts:["$\\sqrt{19}\\text{ km}$","$\\sqrt{21}\\text{ km}$","$\\sqrt{41}\\text{ km}$","$\\sqrt{61}\\text{ km}$"], ans:1,
     exp:"SAS 套用餘弦定理：$\\overline{AB}^2 = 4^2 + 5^2 - 2(4)(5)\\cos 60^\\circ = 16+25-20 = 21 \\implies \\overline{AB} = \\sqrt{21}\\text{ km}$。" },
-  { q:"6.【⑥ 立體空間測塔】高塔正東 $A$ 測塔頂仰角 $45^\\circ$，向正南走 $30\\text{ m}$ 到 $B$ 測塔頂仰角 $30^\\circ$，則塔高 $h$ 為何？",
+  { q:"5.【⑥ 立體空間測塔】高塔正東 $A$ 測塔頂仰角 $45^\\circ$，向正南走 $30\\text{ m}$ 到 $B$ 測塔頂仰角 $30^\\circ$，則塔高 $h$ 為何？",
     opts:["$15\\text{ m}$","$15\\sqrt{2}\\text{ m}$","$15\\sqrt{3}\\text{ m}$","$30\\text{ m}$"], ans:1,
     exp:"$\\overline{AC}=h$、$\\overline{BC}=\\sqrt{3}h$；地面 $\\triangle ABC$ 為直角（$\\angle CAB=90^\\circ$）$\\implies (\\sqrt{3}h)^2 = h^2 + 30^2 \\implies 2h^2=900 \\implies h=15\\sqrt{2}\\text{ m}$。" }
 ];
@@ -1308,7 +1305,10 @@ const UNIT_QUIZZES = {
       exp:"弧長 $S = r\\theta = 4 \\times \\frac{\\pi}{2} = 2\\pi$；面積 $A = \\frac{1}{2}rS = \\frac{1}{2} \\times 4 \\times 2\\pi = 4\\pi$。" },
     { q:"4. $-400^\\circ$ 的「最小正同界角」與「最大負同界角」分別為？",
       opts:["$40^\\circ$ 與 $-320^\\circ$","$320^\\circ$ 與 $-40^\\circ$","$200^\\circ$ 與 $-160^\\circ$","$140^\\circ$ 與 $-220^\\circ$"], ans:1,
-      exp:"$-400^\\circ + 360^\\circ = -40^\\circ$（最大負同界角）；再加 $360^\\circ$ 得 $320^\\circ$（最小正同界角）！" }
+      exp:"$-400^\\circ + 360^\\circ = -40^\\circ$（最大負同界角）；再加 $360^\\circ$ 得 $320^\\circ$（最小正同界角）！" },
+    { q:"5. 在半徑 $5\\text{ cm}$ 的圓上，若扇形弧長恰好也是 $5\\text{ cm}$，則圓心角 $\\theta$ 約為多少度？",
+      opts:["$30^\\circ$","$45^\\circ$","$57.3^\\circ$","$90^\\circ$"], ans:2,
+      exp:"弧長等於半徑（$S=r$）即為 $1\\text{ rad} = \\frac{180^\\circ}{\\pi} \\approx 57.3^\\circ$！" }
   ],
   s12: [
     { q:"1. 直角 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$、斜邊 $c = 13$、對邊 $a = 5$、鄰邊 $b = 12$，則 $\\cos A$ 為何？",
@@ -1322,7 +1322,10 @@ const UNIT_QUIZZES = {
       exp:"$\\cos\\theta = \\sqrt{1 - (\\frac{3}{5})^2} = \\frac{4}{5}$，商數關係 $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{3}{4}$。" },
     { q:"4. 利用餘角關係，求 $\\sin^2 25^\\circ + \\sin^2 65^\\circ$ 的值：",
       opts:["$0$","$\\frac{1}{2}$","$1$","$2$"], ans:2,
-      exp:"$\\sin 65^\\circ = \\cos(90^\\circ - 65^\\circ) = \\cos 25^\\circ$，故原式 $= \\sin^2 25^\\circ + \\cos^2 25^\\circ = 1$！" }
+      exp:"$\\sin 65^\\circ = \\cos(90^\\circ - 65^\\circ) = \\cos 25^\\circ$，故原式 $= \\sin^2 25^\\circ + \\cos^2 25^\\circ = 1$！" },
+    { q:"5. 直角三角形斜邊長 $10$、一銳角為 $30^\\circ$，利用秒殺求邊公式求該銳角的「對邊」長：",
+      opts:["$5$","$5\\sqrt{2}$","$5\\sqrt{3}$","$10\\sqrt{3}$"], ans:0,
+      exp:"對邊 $=$ 斜邊 $\\times \\sin 30^\\circ = 10 \\times \\frac{1}{2} = 5$（免移項分母）！" }
   ],
   s13: [
     { q:"1. 標準位置角 $\\theta$ 終邊過點 $P(-3, 4)$，則 $\\sin\\theta$ 與 $\\cos\\theta$ 分別為？",
@@ -1353,7 +1356,10 @@ const UNIT_QUIZZES = {
       exp:"口訣：$\\cos x = \\sin(x + \\frac{\\pi}{2})$，即把 $\\sin x$ 向左平移 $\\frac{\\pi}{2}$！" },
     { q:"4. 函數 $y = \\tan(2x)$ 的週期為何？",
       opts:["$2\\pi$","$\\pi$","$\\frac{\\pi}{2}$","$\\frac{\\pi}{4}$"], ans:2,
-      exp:"$\\tan x$ 原週期為 $\\pi$，內乘 $2$ 週期除以 $2 \\implies \\frac{\\pi}{2}$！" }
+      exp:"$\\tan x$ 原週期為 $\\pi$，內乘 $2$ 週期除以 $2 \\implies \\frac{\\pi}{2}$！" },
+    { q:"5. 已知函數 $f(x) = 2\\sin(x - \\frac{\\pi}{2}) + 3$，則 $f(0)$ 的值為何？",
+      opts:["$1$","$3$","$5$","$-1$"], ans:0,
+      exp:"$f(0) = 2\\sin(-\\frac{\\pi}{2}) + 3 = 2(-1) + 3 = 1$。" }
   ],
   s21: [
     { q:"1. $\\triangle ABC$ 中，$b = 5,\\;c = 8,\\;\\angle A = 60^\\circ$，則對邊 $a$ 為何？",
